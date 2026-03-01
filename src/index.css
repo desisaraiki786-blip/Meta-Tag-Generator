@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-background: #ffffff;
+  --color-foreground: #2c3338;
+  --color-primary: #007cba;
+  --color-primary-foreground: #ffffff;
+  --color-card: #ffffff;
+  --color-card-foreground: #2c3338;
+  --color-muted: #f0f0f1;
+  --color-muted-foreground: #646970;
+  --color-accent: #f6f7f7;
+  --color-border: #dcdcde;
+}
+
+.dark {
+  --color-background: #1d2327;
+  --color-foreground: #f0f0f1;
+  --color-primary: #3582c4;
+  --color-card: #2c3338;
+  --color-card-foreground: #f0f0f1;
+  --color-muted: #101517;
+  --color-muted-foreground: #a7aaad;
+  --color-accent: #1d2327;
+  --color-border: #3c434a;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+.markdown-body h1 { @apply text-4xl font-serif font-bold mb-6 mt-8 text-foreground; }
+.markdown-body h2 { @apply text-3xl font-serif font-bold mb-4 mt-6 text-foreground; }
+.markdown-body h3 { @apply text-2xl font-serif font-bold mb-3 mt-4 text-foreground; }
+.markdown-body p { @apply mb-6 leading-relaxed text-lg; }
+.markdown-body ul, .markdown-body ol { @apply mb-6 pl-8; }
+.markdown-body ul { @apply list-disc; }
+.markdown-body ol { @apply list-decimal; }
+.markdown-body li { @apply mb-3 text-lg; }
+
+.wp-card {
+  @apply bg-card border border-border shadow-sm hover:shadow-md transition-shadow duration-200;
+}
+
+.wp-sidebar-widget {
+  @apply bg-card border border-border p-6 mb-8;
+}
+
+.wp-sidebar-title {
+  @apply font-serif text-xl font-bold mb-4 pb-2 border-b-2 border-primary inline-block;
+}
